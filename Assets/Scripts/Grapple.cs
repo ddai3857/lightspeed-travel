@@ -26,6 +26,8 @@ public class Grapple : MonoBehaviour
 
     GameObject hitLoc; // A gameobj we make to store hit location on a moving obj
     GameObject hitObj; // Thing we hit
+    int hitObjLayer;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,7 +43,8 @@ public class Grapple : MonoBehaviour
 
         grappleLine.enabled = false;
 
-        grappleLayerMask = ~LayerMask.GetMask("Ungrappleable");
+        // Add other layers that can't be detected by grappling here by ~ those bits out
+        grappleLayerMask = ~LayerMask.GetMask("GrappleTransparent");
     }
 
     void OnDestroy()
@@ -108,8 +111,11 @@ public class Grapple : MonoBehaviour
                 grappleLerp += Time.deltaTime * grappleSpeed / grappleDistance;
 
                 // Check if any valid objects in our path
-                if (Physics.Raycast(grappleLine.GetPosition(1), grappleInitialDirection, out var hit, 1, grappleLayerMask))
+                if (Physics.Raycast(grappleLine.GetPosition(1), grappleInitialDirection, out RaycastHit hit, 1, grappleLayerMask))
                 {
+                    hitObjLayer = hit.transform.gameObject.layer;
+                    Debug.Log(hitObjLayer);
+
                     grappleTargetPoint = hit.point;
                     Debug.Log("Hit " + grappleTargetPoint);
                     grappleLine.enabled = true;
@@ -125,8 +131,8 @@ public class Grapple : MonoBehaviour
             }
             else
             {
-                // Reset if obj hit is destroyed or no hit
-                if (!grappleHit || !hitObj)
+                // Reset if obj hit is destroyed or no hit or hit ungrappleable walls
+                if (!grappleHit || !hitObj || hitObjLayer == LayerMask.NameToLayer("Ungrappleable"))
                 {
                     Debug.Log("No hit so resetting");
                     Debug.Log(grappleHit + " " + hitObj);
