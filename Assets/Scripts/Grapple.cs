@@ -1,4 +1,7 @@
+using System.Runtime.InteropServices;
+using Mono.Cecil.Cil;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 
 public class Grapple : MonoBehaviour
@@ -12,11 +15,19 @@ public class Grapple : MonoBehaviour
 
     Vector3 grappleTargetPoint = Vector3.zero;
     Vector3 grappleStartPoint = Vector3.zero;
+    Vector3 grappleInitialDirection = Vector3.zero;
+    LayerMask grappleLayerMask;
+
     float grappleDistance = 0; // Target - Start for easier math
     float grappleLerp = 0f; // Goes from 0 -> 1 per delta time
     [SerializeField] float grapplePullSpeed = 10f;
     [SerializeField] float grappleSpeed = 100;
     public bool grappleHit = false;
+
+    GameObject hitLoc; // A gameobj we make to store hit location on a moving obj
+    GameObject hitObj; // Thing we hit
+    int hitObjLayer;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -31,6 +42,9 @@ public class Grapple : MonoBehaviour
         grapple_pressed.Enable();
 
         grappleLine.enabled = false;
+
+        // Add other layers that can't be detected by grappling here by ~ those bits out
+        grappleLayerMask = ~LayerMask.GetMask("GrappleTransparent");
     }
 
     void OnDestroy()
@@ -45,24 +59,12 @@ public class Grapple : MonoBehaviour
     void GrappleStart(InputAction.CallbackContext context)
     {
         Debug.Log("Start grapple");
-        RaycastHit hit;
         grappleStartPoint = grapplingHook.transform.position;
+        grappleInitialDirection = grapplingHook.transform.forward;
 
-        // Can add a float maxdist and int layerMask for grapplable things
-        if (Physics.Raycast(cameraChild.transform.position, cameraChild.transform.forward, out hit, maxGrappleDist))
-        {
-            grappleTargetPoint = hit.point;
-            Debug.Log("Hit " + grappleTargetPoint);
-            grappleLine.enabled = true;
-            grappleHit = true;
-        }
-        else
-        {
-            grappleTargetPoint = cameraChild.transform.position + cameraChild.transform.forward * maxGrappleDist;
-            Debug.Log("Hit " + grappleTargetPoint);
-            grappleLine.enabled = true;   
-            grappleHit = false;
-        }
+        grappleTargetPoint = grapplingHook.transform.position + grappleInitialDirection * maxGrappleDist;
+        grappleLine.enabled = true;
+
         grappleDistance = (grappleTargetPoint-grappleStartPoint).magnitude;
     }
 
@@ -78,12 +80,22 @@ public class Grapple : MonoBehaviour
         grappleLine.enabled = false;
         grappleHit = false;
         grappleLerp = 0f;
+
+        hitObj = null;
+        if (hitLoc)
+        {
+            Destroy(hitLoc);
+            hitLoc = null;
+        }
+
+        transform.parent = null;
     }
 
     void GrapplePull()
     {
         Vector3 direction = grappleLine.GetPosition(1) - grappleLine.GetPosition(0);
-        Vector3 addedLinvelocity = direction.normalized * grapplePullSpeed;
+
+        Vector3 addedLinvelocity = direction.normalized * grapplePullSpeed * Mathf.Clamp01(direction.magnitude);;
         rigBod.AddForce(addedLinvelocity, ForceMode.Force);
     }
 
@@ -93,23 +105,44 @@ public class Grapple : MonoBehaviour
     {
         if (grappleLine.enabled)
         {
-            if (grappleLerp < 1)
+            if (grappleLerp < 1) // Firing the grappling hook
             {
                 grappleLine.SetPosition(1, Vector3.Lerp(grappleStartPoint, grappleTargetPoint, grappleLerp));
                 grappleLerp += Time.deltaTime * grappleSpeed / grappleDistance;
+
+                // Check if any valid objects in our path
+                if (Physics.Raycast(grappleLine.GetPosition(1), grappleInitialDirection, out RaycastHit hit, 1, grappleLayerMask))
+                {
+                    hitObjLayer = hit.transform.gameObject.layer;
+                    Debug.Log(hitObjLayer);
+
+                    grappleTargetPoint = hit.point;
+                    Debug.Log("Hit " + grappleTargetPoint);
+                    grappleLine.enabled = true;
+                    grappleHit = true;
+                    hitObj = hit.transform.gameObject;
+                    
+                    hitLoc = new GameObject("HitPoint");
+                    hitLoc.transform.parent = hitObj.transform; 
+                    hitLoc.transform.position = hit.point;
+
+                    grappleLerp = 1;
+                }
             }
             else
             {
-                // Got to target
-                grappleLine.SetPosition(1, grappleTargetPoint);
-
-                // If didn't actually hit an obstacle, reset the grapple.
-                if (!grappleHit)
+                // Reset if obj hit is destroyed or no hit or hit ungrappleable walls
+                if (!grappleHit || !hitObj || hitObjLayer == LayerMask.NameToLayer("Ungrappleable"))
                 {
+                    Debug.Log("No hit so resetting");
+                    Debug.Log(grappleHit + " " + hitObj);
                     ResetGrapple();
                 }
-
-                GrapplePull();
+                else
+                {
+                    grappleLine.SetPosition(1, hitLoc.transform.position);
+                    GrapplePull();  
+                }
             }
 
             // Also move start to where player is now
