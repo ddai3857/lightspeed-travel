@@ -111,11 +111,30 @@ public class Grapple : MonoBehaviour
         {
             if (grappleLerp < 1) // Firing the grappling hook
             {
-                grappleLine.SetPosition(1, Vector3.Lerp(grappleStartPoint, grappleTargetPoint, grappleLerp));
-                grappleLerp += Time.deltaTime * grappleSpeed / grappleDistance;
+                Vector3 previousPosition = Vector3.Lerp(
+                    grappleStartPoint,
+                    grappleTargetPoint,
+                    grappleLerp
+                );
 
-                // Check if any valid objects in our path
-                if (Physics.Raycast(grappleLine.GetPosition(1), grappleInitialDirection, out RaycastHit hit, 1, grappleLayerMask))
+                grappleLerp = Mathf.Clamp01(
+                    grappleLerp + Time.deltaTime
+                    * grappleSpeed / grappleDistance
+                );
+
+                Vector3 nextPosition = Vector3.Lerp(
+                    grappleStartPoint,
+                    grappleTargetPoint,
+                    grappleLerp
+                );
+
+                grappleLine.SetPosition(1, nextPosition);
+
+                float travelDistance = Vector3.Distance(
+                    previousPosition, nextPosition
+                );
+
+                if (Physics.Raycast(previousPosition, grappleInitialDirection, out RaycastHit hit, travelDistance, grappleLayerMask))
                 {
                     hitObjLayer = hit.transform.gameObject.layer;
                     Debug.Log(hitObjLayer);
