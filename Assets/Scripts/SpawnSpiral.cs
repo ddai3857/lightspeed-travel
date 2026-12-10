@@ -61,18 +61,11 @@ public class SpiralSpawn : MonoBehaviour
                 foreach (Collider col in
                     obj.GetComponentsInChildren<Collider>())
                 {
-                    col.isTrigger = true;
-
                     int layer = LayerMask.NameToLayer("Ungrappleable");
 
                     if (layer != -1)
                     {
                         col.gameObject.layer = layer;
-                    }
-
-                    if (col.GetComponent<Respawn>() == null)
-                    {
-                        col.gameObject.AddComponent<Respawn>();
                     }
                 }
             }
