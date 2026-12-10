@@ -407,6 +407,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Grapple
   grapplingHook: {fileID: 1166653760025444595}
   grappleLine: {fileID: 7645651059850004603}
+  grappleFireSFX: {fileID: 8300000, guid: 491e2b36590837445a58242deb9f816d, type: 3}
+  grappleHitSFX: {fileID: 8300000, guid: 4cbe248de6a22044d951b36db1156002, type: 3}
   maxGrappleDist: 30
   grapplePullSpeed: 30
   grappleSpeed: 100
