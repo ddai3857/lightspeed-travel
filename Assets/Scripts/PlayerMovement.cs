@@ -8,9 +8,9 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(Grapple))]
 public class PlayerMovement : MonoBehaviour
 {
-    Rigidbody rb;
-    CapsuleCollider col;
-    Camera cam;
+    public Rigidbody rb;
+    public CapsuleCollider col;
+    public Camera cam;
     Grapple grapple;
     InputAction move;
     InputAction jump;
@@ -35,13 +35,20 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float dash_cooldown;
     [SerializeField] float fall_limit;
 
+    public static PlayerMovement instance;
+
     bool jump_pressed = false;
     bool is_grounded = true;
 
     bool can_dash = true;
     bool dash_up = true;
-    bool is_dashing = false;
+    public bool is_dashing = false;
     float player_start_y = 0;
+
+    private void Awake()
+    {
+        instance = this;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -150,19 +157,18 @@ public class PlayerMovement : MonoBehaviour
         can_dash = false;
         is_dashing = true;
 
-        bool prev_gravity = rb.useGravity;
         rb.useGravity = false;
         rb.linearVelocity = GetMoveDirection(true) * dash_speed;
 
-        yield return new WaitForSeconds(dash_duration);
+        yield return new WaitForSecondsRealtime(dash_duration);
         
         rb.linearVelocity = rb.linearVelocity.normalized * dash_end_speed;
-        rb.useGravity = prev_gravity;
+        rb.useGravity = true;
 
         is_dashing = false;
 
         StartCoroutine(CheckDashRequirements());
-        yield return new WaitForSeconds(dash_cooldown);
+        yield return new WaitForSecondsRealtime(dash_cooldown);
 
         dash_up = true;
     }
