@@ -53,7 +53,7 @@ public class SpiralSpawn : MonoBehaviour
                 {
                     foreach (Material mat in rend.materials)
                     {
-                        mat.color = Color.red;
+                        mat.color = Color.orange;
                     }
                 }
 

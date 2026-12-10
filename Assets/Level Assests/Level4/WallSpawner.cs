@@ -1,15 +1,16 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class WallSpawner : MonoBehaviour
 {
     public int wallCount = 5;
     public float wallSpacing = 40f;
 
-    public float wallWidth = 40f;
-    public float wallHeight = 40f;
+    public float wallWidth = 10;
+    public float wallHeight = 10;
     public float wallThickness = 2f;
 
-    public float blockSize = 1f;
+    public float blockSize = 4f;
 
     public float hexagonRadius = 10f;
     public float holeRadius = 5f;
@@ -134,4 +135,5 @@ public class WallSpawner : MonoBehaviour
             block.AddComponent<Respawn>();
         }
     }
+
 }

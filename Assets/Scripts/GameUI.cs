@@ -38,8 +38,7 @@ public class GameUI : MonoBehaviour
         InputAction restartAction = InputSystem.actions.FindAction("Restart");
         restartAction.started += (InputAction.CallbackContext context) =>
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-            time = 0;
+            ResetLevel(false);
         };
 
         //Start toggle off until level starts
@@ -69,9 +68,13 @@ public class GameUI : MonoBehaviour
             UnityEngine.Cursor.lockState = CursorLockMode.None;
         }
     }
-    public void ResetLevel()
+    public void ResetLevel(bool isPauseOn = true)
     {
-        TogglePause();
+        if (isPauseOn)
+        {
+            TogglePause();
+        }
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         time = 0;
     }
 
