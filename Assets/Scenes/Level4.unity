@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 860a66ca4259b384f9ec01b687f71c3c, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -392,6 +392,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d1f9ce07007c124597bcaf6f2087401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::player_movement
+  rb: {fileID: 0}
+  col: {fileID: 0}
+  cam: {fileID: 0}
   move_speed: 7
   jump_force: 15
   ground_acceleration_rate: 50
@@ -405,6 +408,7 @@ MonoBehaviour:
   dash_end_speed: 25
   dash_cooldown: 1
   fall_limit: 50
+  is_dashing: 0
 --- !u!54 &1213545669
 Rigidbody:
   m_ObjectHideFlags: 0
