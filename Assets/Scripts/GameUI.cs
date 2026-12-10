@@ -78,6 +78,15 @@ public class GameUI : MonoBehaviour
         time = 0;
     }
 
+    public void QuitLevel(bool isPauseOn = true)
+    {
+        if (isPauseOn)
+        {
+            TogglePause();
+        }
+        time = 0;
+    }
+
     public void Toggle(bool toggleOn)
     {
         if (toggleOn)
