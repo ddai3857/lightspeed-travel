@@ -44,7 +44,7 @@ public class StatusUI : UI
             {
                 SceneManager.LoadScene(0); // Go to title if not there
                 InputSystem.actions.FindActionMap("Player").Disable();
-                GameUI.instance.ResetLevel();
+                GameUI.instance.QuitLevel();
                 GameUI.instance.Toggle(false);
                 SettingsUI.instance.ToggleLevelRestart(false);
             }
