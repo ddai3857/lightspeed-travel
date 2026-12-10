@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5610499764450763106}
   - component: {fileID: 5463715268482164672}
   - component: {fileID: 5603614107813297489}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: WinTrigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}

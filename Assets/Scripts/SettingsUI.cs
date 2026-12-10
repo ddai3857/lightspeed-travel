@@ -1,3 +1,4 @@
+using Mono.Cecil.Cil;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,11 +8,19 @@ using UnityEngine.UIElements;
 public class SettingsUI : UI
 {
 
+    [SerializeField] AudioClip grappleFireSFX;
+    [SerializeField] AudioClip grappleHitSFX;
     public static SettingsUI instance = null;
+    public AudioSource audsrc;
+    public float SFXVolumeMult;
+    public bool SFXVolumeChanged; // Used to track when to play a sound when adjusting SFX volume
+
     VisualElement root;
     Slider sound;
+    Slider SFXsound;
     Button quit;
     Button restart;
+    bool isOn = false;
 
     void Awake()
     {
@@ -29,11 +38,19 @@ public class SettingsUI : UI
     void Start()
     {
         root = GetComponent<UIDocument>().rootVisualElement;
+        audsrc = GetComponent<AudioSource>();
 
         sound = root.Query<Slider>("Sound");
+        SFXsound = root.Query<Slider>("SFXsound");
         quit = root.Query<Button>("Quit");
         restart = root.Query<Button>("Restart");
 
+        sound.RegisterValueChangedCallback(UpdateAudioVolume);
+        sound.value = 50;
+        SFXsound.RegisterValueChangedCallback(UpdateSFXVolume);
+        SFXsound.RegisterCallback<PointerCaptureOutEvent>(OnSFXSliderRelease);
+        SFXsound.value = 50;
+        SFXVolumeChanged = false;
 
         quit.clicked += () =>
         {
@@ -72,7 +89,6 @@ public class SettingsUI : UI
             return;
         }
 
-        Debug.Log("Turning on here" + turnOn);
         if (turnOn)
         {
             root.style.display = DisplayStyle.Flex;
@@ -82,6 +98,7 @@ public class SettingsUI : UI
         {
             visualCoroutines[root] = StartCoroutine(UIToggle(root, false));
         }
+        isOn = turnOn;
     }
 
     public void ToggleLevelRestart(bool toggleOn)
@@ -96,6 +113,37 @@ public class SettingsUI : UI
         {
             restart.SetEnabled(false);
             restart.text = "";
+        }
+    }
+
+    void UpdateAudioVolume(ChangeEvent<float> evt)
+    {
+        audsrc.volume = evt.newValue/sound.highValue;
+    }
+
+    void UpdateSFXVolume(ChangeEvent<float> evt)
+    {
+        SFXVolumeMult = evt.newValue/sound.highValue;
+        SFXVolumeChanged = true;
+    }
+
+    public void PlayGrappleHit()
+    {
+        audsrc.PlayOneShot(grappleHitSFX, SFXVolumeMult);
+    }
+
+    public void PlayGrappleFire()
+    {
+        audsrc.PlayOneShot(grappleFireSFX, 0.7F * SFXVolumeMult);
+    }
+
+    private void OnSFXSliderRelease(PointerCaptureOutEvent evt)
+    {
+        Debug.Log("HERE");
+        if (SFXVolumeChanged)
+        {
+            SFXVolumeChanged = false;
+            PlayGrappleFire();
         }
     }
 }

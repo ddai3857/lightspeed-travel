@@ -11,6 +11,9 @@ public class Grapple : MonoBehaviour
     // Grapple things
     [SerializeField] GameObject grapplingHook;
     [SerializeField] LineRenderer grappleLine;
+
+
+
     [SerializeField] float maxGrappleDist = 50f;
 
     Vector3 grappleTargetPoint = Vector3.zero;
@@ -59,6 +62,7 @@ public class Grapple : MonoBehaviour
     void GrappleStart(InputAction.CallbackContext context)
     {
         Debug.Log("Start grapple");
+        SettingsUI.instance.PlayGrappleFire();
         grappleStartPoint = grapplingHook.transform.position;
         grappleInitialDirection = grapplingHook.transform.forward;
 
@@ -127,6 +131,8 @@ public class Grapple : MonoBehaviour
                     hitLoc.transform.position = hit.point;
 
                     grappleLerp = 1;
+                    if (SettingsUI.instance)
+                    SettingsUI.instance.PlayGrappleHit();
                 }
             }
             else
