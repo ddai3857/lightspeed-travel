@@ -30,12 +30,20 @@ public class LevelUI : UI
             Label levelText = root.Query<Label>(name + "Text");
             if (levelTimes[i] < 0)
             {
-                levelText.text = "XX:XX";
+                levelText.text = "XX:XX:XX";
             }
             else
             {
+                if (levels[i].style.color != Color.green)
+                {
+                    levels[i].style.color = Color.green;
+                    levels[i].UnregisterCallback<PointerEnterEvent>(MouseEnter);
+                    levels[i].UnregisterCallback<PointerLeaveEvent>(MouseExit);
+                    levels[i].RegisterCallback<PointerEnterEvent>(MouseEnterNoColor);
+                    levels[i].RegisterCallback<PointerLeaveEvent>(MouseExitNoColor);
+                }
                 TimeSpan span = TimeSpan.FromSeconds(levelTimes[i]);
-                levelText.text = $"{(int)span.TotalMinutes:D2}:{span.Seconds:D2}";
+                levelText.text = $"{(int)span.TotalMinutes:D2}:{span.Seconds:D2}:{span.Milliseconds / 10:D2}";
             }
 
             int curr = i;

@@ -2173,11 +2173,13 @@ MonoBehaviour:
 
     P to Pause
 
+    R to Restart
+
     E to Dash
 
 
-    Get to the
-    <color=Green>Green</color> platform to win'
+    Get
+    to the <color=Green>Green</color> platform to win'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b625e192768eaa444bb6b15cf99a883e, type: 2}
   m_sharedMaterial: {fileID: -5798556517434213394, guid: b625e192768eaa444bb6b15cf99a883e, type: 2}

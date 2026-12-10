@@ -132,7 +132,11 @@ public class Grapple : MonoBehaviour
 
                     grappleLerp = 1;
                     if (SettingsUI.instance)
-                    SettingsUI.instance.PlayGrappleHit();
+
+                    if (hitObjLayer != LayerMask.NameToLayer("Ungrappleable"))
+                    {
+                        SettingsUI.instance.PlayGrappleHit();
+                    }
                 }
             }
             else

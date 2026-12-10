@@ -14,6 +14,18 @@ public class UI : MonoBehaviour
     protected void MouseEnter(PointerEnterEvent evt)
     {
         Button curr = (Button)evt.currentTarget;
+        MouseEnterNoColor(evt);
+        curr.style.color = Color.lightBlue;
+    }
+    protected void MouseExit(PointerLeaveEvent evt)
+    {
+        Button curr = (Button)evt.currentTarget;
+        MouseExitNoColor(evt);
+        curr.style.color = Color.HSVToRGB(0,0,11/255f);
+    }
+    protected void MouseEnterNoColor(PointerEnterEvent evt)
+    {
+        Button curr = (Button)evt.currentTarget;
 
         if (!buttonBaseSize.ContainsKey(curr))
         {
@@ -27,9 +39,8 @@ public class UI : MonoBehaviour
         }
 
         buttonCoroutines[curr] = StartCoroutine(HoverButton(curr, true));
-        curr.style.color = Color.lightBlue;
     }
-    protected void MouseExit(PointerLeaveEvent evt)
+    protected void MouseExitNoColor(PointerLeaveEvent evt)
     {
         Button curr = (Button)evt.currentTarget;
         if (buttonCoroutines.ContainsKey(curr) && buttonCoroutines[curr] != null)
@@ -38,7 +49,6 @@ public class UI : MonoBehaviour
             buttonCoroutines[curr] = null;
         }
         buttonCoroutines[curr] = StartCoroutine(HoverButton(curr, false));
-        curr.style.color = Color.HSVToRGB(0,0,11/255f);
     }
 
     protected IEnumerator HoverButton (Button b, bool isGetsBigger)

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class GameUI : MonoBehaviour
@@ -34,6 +35,13 @@ public class GameUI : MonoBehaviour
         InputAction pauseAction = InputSystem.actions.FindAction("Pause");
         pauseAction.started += (InputAction.CallbackContext context) => {TogglePause();};
 
+        InputAction restartAction = InputSystem.actions.FindAction("Restart");
+        restartAction.started += (InputAction.CallbackContext context) =>
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            time = 0;
+        };
+
         //Start toggle off until level starts
         Toggle(false);
     }
@@ -46,7 +54,7 @@ public class GameUI : MonoBehaviour
         }
 
         System.TimeSpan span = System.TimeSpan.FromSeconds(time);
-        timer.text = $"{(int)span.TotalMinutes:D2}:{span.Seconds:D2}";
+        timer.text = $"{(int)span.TotalMinutes:D2}:{span.Seconds:D2}:{span.Milliseconds / 10:D2}";
     }
 
     public void TogglePause()

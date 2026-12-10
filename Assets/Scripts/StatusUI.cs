@@ -93,8 +93,8 @@ public class StatusUI : UI
             }
             System.TimeSpan span = System.TimeSpan.FromSeconds(currTime);
             System.TimeSpan span2 = System.TimeSpan.FromSeconds(oldBestTime);
-            completeTime.text = "Your time was: " + $"{(int)span.TotalMinutes:D2}:{span.Seconds:D2}";
-            bestTime.text = "Best Time: " + $"{(int)span2.TotalMinutes:D2}:{span2.Seconds:D2}";
+            completeTime.text = "Your time was: " + $"{(int)span.TotalMinutes:D2}:{span.Seconds:D2}:{span.Milliseconds / 10:D2}";
+            bestTime.text = "Best Time: " + $"{(int)span.TotalMinutes:D2}:{span.Seconds:D2}:{span.Milliseconds / 10:D2}";
 
             root.style.display = DisplayStyle.Flex;
             visualCoroutines[root] = StartCoroutine(UIToggle(root, true));
