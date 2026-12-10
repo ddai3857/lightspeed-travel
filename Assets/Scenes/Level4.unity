@@ -1557,8 +1557,8 @@ MonoBehaviour:
   m_text: <color=Red>Red</color> blocks can't be grappled and also <color=Red>kill</color>
     you on touch
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b625e192768eaa444bb6b15cf99a883e, type: 2}
-  m_sharedMaterial: {fileID: -5798556517434213394, guid: b625e192768eaa444bb6b15cf99a883e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: c447f18af30e5464881fa9aa27d9f07c, type: 2}
+  m_sharedMaterial: {fileID: -6930503264567840138, guid: c447f18af30e5464881fa9aa27d9f07c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1655,7 +1655,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -5798556517434213394, guid: b625e192768eaa444bb6b15cf99a883e, type: 2}
+  - {fileID: -6930503264567840138, guid: c447f18af30e5464881fa9aa27d9f07c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
