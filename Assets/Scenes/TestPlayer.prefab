@@ -380,6 +380,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d1f9ce07007c124597bcaf6f2087401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::player_movement
+  rb: {fileID: 0}
+  col: {fileID: 0}
+  cam: {fileID: 0}
   move_speed: 7
   jump_force: 15
   ground_acceleration_rate: 50
@@ -389,10 +392,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 448
   dash_duration: 0.25
-  dash_speed: 50
-  dash_end_speed: 25
+  dash_speed: 40
+  dash_end_speed: 20
   dash_cooldown: 1
   fall_limit: 50
+  is_dashing: 0
 --- !u!114 &2881166317002825453
 MonoBehaviour:
   m_ObjectHideFlags: 0
