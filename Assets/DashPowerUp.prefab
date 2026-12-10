@@ -351,7 +351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91bebe28d495f31458971f7376acc6e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  stop_duration: 3
+  stop_duration: 1.5
   dash_distance: 50
   speed: 100
   time_scale: 0.1

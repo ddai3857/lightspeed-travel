@@ -283,6 +283,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6486748555521848601, guid: 9fa0622b21e536c4384e45819e85e3f9, type: 3}
+      propertyPath: dash_speed
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486748555521848601, guid: 9fa0622b21e536c4384e45819e85e3f9, type: 3}
+      propertyPath: dash_end_speed
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8407288173747025489, guid: 9fa0622b21e536c4384e45819e85e3f9, type: 3}
       propertyPath: m_Name
       value: TestPlayer

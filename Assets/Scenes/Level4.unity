@@ -264,7 +264,7 @@ MonoBehaviour:
   grapplingHook: {fileID: 2013572071}
   grappleLine: {fileID: 2013572072}
   maxGrappleDist: 30
-  grapplePullSpeed: 50
+  grapplePullSpeed: 100
   grappleSpeed: 200
   grappleHit: 0
 --- !u!114 &1213545668
@@ -901,7 +901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5610499764450763106, guid: d0c08804a914bb34aaec7802e3a57bc0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 530.3
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 5610499764450763106, guid: d0c08804a914bb34aaec7802e3a57bc0, type: 3}
       propertyPath: m_LocalPosition.y

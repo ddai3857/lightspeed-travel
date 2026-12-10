@@ -15,7 +15,7 @@ public class WallSpawner : MonoBehaviour
     public float hexagonRadius = 10f;
     public float holeRadius = 5f;
 
-    public Color wallColor = Color.red;
+    public Color wallColor = Color.grey;
 
     public bool deadlyWalls = true;
 

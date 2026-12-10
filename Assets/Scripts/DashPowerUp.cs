@@ -18,9 +18,9 @@ public class DashPowerUp : MonoBehaviour
         point = transform.GetChild(0).gameObject;
         point.SetActive(false);
 
-        // field = transform.GetChild(1).gameObject;
-        // field.transform.localScale = dash_distance * Vector3.one;
-        // field.SetActive(false);
+        field = transform.GetChild(1).gameObject;
+        field.transform.localScale = dash_distance * Vector3.one;
+        field.SetActive(false);
     }
 
     void Update()
@@ -28,7 +28,7 @@ public class DashPowerUp : MonoBehaviour
         if (point.activeSelf)
         {
             point.transform.position = PlayerMovement.instance.cam.transform.position + GetHitDistance() * PlayerMovement.instance.cam.transform.forward;
-            // field.transform.position = PlayerMovement.instance.cam.transform.position;
+            field.transform.position = PlayerMovement.instance.cam.transform.position;
         }
 
         Debug.Log("TIMESCALE: " + Time.timeScale);
@@ -56,7 +56,7 @@ public class DashPowerUp : MonoBehaviour
         activated = true;
         point.SetActive(true);
         point.transform.localScale = PlayerMovement.instance.col.radius * Vector3.one;
-        // field.SetActive(true);
+        field.SetActive(true);
 
         float prev_time_scale = Time.timeScale;
         Time.timeScale = time_scale;
@@ -75,7 +75,7 @@ public class DashPowerUp : MonoBehaviour
 
 
         point.SetActive(false);
-        // field.SetActive(false);
+        field.SetActive(false);
         Time.timeScale = prev_time_scale;
 
         PlayerMovement.instance.is_dashing = true;
