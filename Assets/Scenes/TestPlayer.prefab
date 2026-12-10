@@ -413,7 +413,7 @@ MonoBehaviour:
   grappleLine: {fileID: 7645651059850004603}
   maxGrappleDist: 30
   grapplePullSpeed: 30
-  grappleSpeed: 100
+  grappleSpeed: 150
   grappleHit: 0
 --- !u!1 &8777065300746720510
 GameObject:
