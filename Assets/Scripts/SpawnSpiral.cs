@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 public class SpiralSpawn : MonoBehaviour
 {
     public GameObject prefab;
+    public Material ungrappleable;
     public int count = 40;
     public float radius = 3f;
     public float heightStep = 0.3f;
